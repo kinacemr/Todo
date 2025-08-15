@@ -28,7 +28,7 @@ public class TodoController(ITodoService todoService) : ControllerBase
         return todos;
     }
 
-    [HttpGet("{dueDate:datetime}")]
+    [HttpGet("/api/[controller]/[Action]/{dueDate:datetime}")]
     public async Task<IEnumerable<Todo>> GetTodosDueBeforeAsync(DateTime dueDate)
     {
         var todos = await todoService.GetTodosDueBeforeAsync(dueDate);
@@ -36,7 +36,7 @@ public class TodoController(ITodoService todoService) : ControllerBase
         return todos;
     }
 
-    [HttpGet("{createdDate:datetime}")]
+    [HttpGet("/api/[controller]/[Action]{createdDate:datetime}")]
     public async Task<IEnumerable<Todo>> GetTodosCreatedAfterAsync(DateTime createdDate)
     {
         var todos = await todoService.GetTodosCreatedAfterAsync(createdDate);

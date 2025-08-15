@@ -1,3 +1,4 @@
+using API.Middlewares;
 using BusinessLayer.DTOs.Create;
 using BusinessLayer.DTOs.Update;
 using BusinessLayer.Services;
@@ -8,17 +9,32 @@ using Domain;
 using Domain.Entity;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Encodings.Web;
+using System.Text.Unicode;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+{
+    options.JsonSerializerOptions.Encoder =
+        JavaScriptEncoder.Create(
+            new UnicodeRange[]
+            {
+                    UnicodeRanges.Latin1Supplement,
+                    UnicodeRanges.LatinExtendedA
+            }
+        );
+}); 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IValidator<DTOUpdateRequest>, TodoCerateValidator>();
 builder.Services.AddScoped<IValidator<DTOCreateRequest>, TodoCreateValidator>();
+
+
 
 
 builder.Services.AddDbContext<TodoDbContext>(options =>
@@ -46,7 +62,10 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+
 app.UseHttpsRedirection();
+
+app.UseMiddleware<IpMiddleware>();
 
 app.UseAuthorization();
 

@@ -1,0 +1,6 @@
+﻿.net core'da middleware nedir?
+	- servicelerden gelen datayı processleyip endpointlere yollar
+nasıl kullanılır?
+
+ip control middleware yazalım
+	- 0.0.0.1 ise izin versin değilse bloklasın.
