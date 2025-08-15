@@ -25,8 +25,6 @@ builder.Services.AddControllers()
             {
                     UnicodeRanges.Latin1Supplement,
                     UnicodeRanges.LatinExtendedA
-            }
-        );
 }); 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
@@ -39,7 +37,6 @@ builder.Services.AddScoped<IValidator<DTOCreateRequest>, TodoCreateValidator>();
 
 builder.Services.AddDbContext<TodoDbContext>(options =>
 {
-    //var connectionString = builder.Configuration.GetSection(ConnectionStringOptions.Key).Get<ConnectionStringOptions>();
     string connectionString = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=TodoDb;Integrated Security=True";
 
     options.UseSqlServer(connectionString, sqlServerOptionsAction =>
@@ -50,8 +47,6 @@ builder.Services.AddDbContext<TodoDbContext>(options =>
 
 builder.Services.AddScoped<ITodoRepository, TodoRepository>();
 builder.Services.AddScoped<ITodoService, TodoService>();
-
-
 
 var app = builder.Build();
 
@@ -64,11 +59,9 @@ if (app.Environment.IsDevelopment())
 
 
 app.UseHttpsRedirection();
-
 app.UseMiddleware<IpMiddleware>();
 
 app.UseAuthorization();
 
 app.MapControllers();
-
 app.Run();
