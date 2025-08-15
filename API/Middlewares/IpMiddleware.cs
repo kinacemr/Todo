@@ -15,7 +15,7 @@ public class IpMiddleware
     {
         var ip = context.Connection.RemoteIpAddress;
         
-        if(ip.ToString() != "0.0.0.1")
+        if(ip.ToString() != "::1")
         {
             context.Response.StatusCode = StatusCodes.Status400BadRequest; //400
 

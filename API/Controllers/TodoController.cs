@@ -65,4 +65,11 @@ public class TodoController(ITodoService todoService) : ControllerBase
         var newTodo = await todoService.CreateTodoAsync(todo);
         return newTodo;
     }
+
+    [HttpDelete("/api/[controller]/[Action]")]
+    public async Task<Todo> ErrorTest(DTOCreateRequest todo)
+    {
+        throw new Exception("Custom Exception");
+
+    }
 }

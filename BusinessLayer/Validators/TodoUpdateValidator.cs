@@ -2,9 +2,9 @@
 using FluentValidation;
 
 namespace BusinessLayer.Validators;
-public class TodoCerateValidator: AbstractValidator<DTOUpdateRequest>
+public class TodoUpdateValidator: AbstractValidator<DTOUpdateRequest>
 {
-    public TodoCerateValidator()
+    public TodoUpdateValidator()
     {
         RuleFor(x => x.Title).NotEmpty()
             .MaximumLength(255).WithMessage("Title can't be longer than 255 characters.");

@@ -12,56 +12,76 @@ using Microsoft.EntityFrameworkCore;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
 
+using Microsoft.AspNetCore.Diagnostics;
+
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Logging
+builder.Services.AddLogging();
 
+// Add services to the container.
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
-{
-    options.JsonSerializerOptions.Encoder =
-        JavaScriptEncoder.Create(
-            new UnicodeRange[]
+    {
+        options.JsonSerializerOptions.Encoder =
+            JavaScriptEncoder.Create(new UnicodeRange[]
             {
-                    UnicodeRanges.Latin1Supplement,
-                    UnicodeRanges.LatinExtendedA
-}); 
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+                UnicodeRanges.Latin1Supplement,
+                UnicodeRanges.LatinExtendedA
+            });
+    });
+
+// Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddScoped<IValidator<DTOUpdateRequest>, TodoCerateValidator>();
+
+// FluentValidation registration
+builder.Services.AddScoped<IValidator<DTOUpdateRequest>, TodoUpdateValidator>();
 builder.Services.AddScoped<IValidator<DTOCreateRequest>, TodoCreateValidator>();
 
-
-
-
+// Database
 builder.Services.AddDbContext<TodoDbContext>(options =>
 {
     string connectionString = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=TodoDb;Integrated Security=True";
-
-    options.UseSqlServer(connectionString, sqlServerOptionsAction =>
-    {
-        //sqlServerOptionsAction.MigrationsAssembly(typeof(RepositoryAssembly).Assembly.FullName);
-    });
+    options.UseSqlServer(connectionString);
 });
 
+// Services & Repositories
 builder.Services.AddScoped<ITodoRepository, TodoRepository>();
 builder.Services.AddScoped<ITodoService, TodoService>();
 
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Middleware
+//app.UseExceptionHandler(options =>
+//{
+//    options.Run(async context =>
+//    {
+//        var feature = context.Features.Get<IExceptionHandlerFeature>();
+//        if (feature?.Error != null)
+//        {
+//            var handler = context.RequestServices.GetRequiredService<GlobalExceptionHandler>();
+//            await handler.TryHandleAsync(context, feature.Error, CancellationToken.None);
+//        }
+//    });
+//});
+
+
+app.UseExceptionHandler();
+
+app.UseHttpsRedirection();
+app.UseMiddleware<IpMiddleware>();
+app.UseAuthorization();
+
+// Swagger only in Development
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-
-
-app.UseHttpsRedirection();
-app.UseMiddleware<IpMiddleware>();
-
-app.UseAuthorization();
 
 app.MapControllers();
 app.Run();
