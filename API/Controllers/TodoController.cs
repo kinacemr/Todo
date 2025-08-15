@@ -1,0 +1,68 @@
+﻿using BusinessLayer.DTOs.Create;
+using BusinessLayer.DTOs.Update;
+using BusinessLayer.Services;
+using Domain.Entity;
+using Microsoft.AspNetCore.Mvc;
+
+
+namespace API.Controllers;
+[Route("api/[controller]")]
+[ApiController]
+public class TodoController(ITodoService todoService) : ControllerBase
+{
+    [HttpGet]
+    public Task<IEnumerable<Todo>> GetAll() => todoService.GetAllTodosAsync();
+
+    [HttpGet("{id:int}")]
+    public async Task<Todo?> GetTodoByIdAsync(int id)
+    {
+        var todo = await todoService.GetTodoByIdAsync(id);
+        return todo;
+    }
+
+    [HttpGet("{isCompleted:bool}")]
+    public async Task<IEnumerable<Todo>> GetTodosByCompletionStatusAsync(bool isCompleted)
+    {
+        var todos = await todoService.GetTodosByCompletionStatusAsync(isCompleted);
+
+        return todos;
+    }
+
+    [HttpGet("{dueDate:datetime}")]
+    public async Task<IEnumerable<Todo>> GetTodosDueBeforeAsync(DateTime dueDate)
+    {
+        var todos = await todoService.GetTodosDueBeforeAsync(dueDate);
+
+        return todos;
+    }
+
+    [HttpGet("{createdDate:datetime}")]
+    public async Task<IEnumerable<Todo>> GetTodosCreatedAfterAsync(DateTime createdDate)
+    {
+        var todos = await todoService.GetTodosCreatedAfterAsync(createdDate);
+
+        return todos;
+    }
+
+    [HttpPut("{id:int}")]
+    public async Task<Todo> UpdateTodoAsync(DTOUpdateRequest todo, int id)
+    {
+
+        var done = await todoService.UpdateTodoAsync(todo,id);
+        return done;
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<Todo> DeleteTodoAsync(int id)
+    {
+        var todo = await todoService.DeleteTodoAsync(id);
+        return todo;
+    }
+
+    [HttpPost]
+    public async Task<Todo> CreateTodoAsync(DTOCreateRequest todo)
+    {
+        var newTodo = await todoService.CreateTodoAsync(todo);
+        return newTodo;
+    }
+}
