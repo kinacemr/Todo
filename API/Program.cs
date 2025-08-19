@@ -8,11 +8,11 @@ using DataLayer.Repositories;
 using Domain;
 using Domain.Entity;
 using FluentValidation;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.EntityFrameworkCore;
+using System;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
-
-using Microsoft.AspNetCore.Diagnostics;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -47,6 +47,9 @@ builder.Services.AddDbContext<TodoDbContext>(options =>
     options.UseSqlServer(connectionString);
 });
 
+builder.Services.AddIdentityApiEndpoints<AppUser>()
+                .AddEntityFrameworkStores<TodoDbContext>();
+
 // Services & Repositories
 builder.Services.AddScoped<ITodoRepository, TodoRepository>();
 builder.Services.AddScoped<ITodoService, TodoService>();
@@ -68,6 +71,8 @@ var app = builder.Build();
 //        }
 //    });
 //});
+
+app.MapIdentityApi<AppUser>();
 
 
 app.UseExceptionHandler();
