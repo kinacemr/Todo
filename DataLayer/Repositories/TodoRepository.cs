@@ -20,4 +20,6 @@ public class TodoRepository(TodoDbContext context) : GenericRepository<Todo>(con
     {
         return context.Todos.Where(todo => todo.Created_date > createdDate);
     }
+
+    
 }

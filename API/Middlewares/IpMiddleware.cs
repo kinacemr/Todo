@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
-
-namespace API.Middlewares;
+﻿namespace API.Middlewares;
 
 public class IpMiddleware
 {

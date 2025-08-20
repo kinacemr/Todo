@@ -8,7 +8,7 @@ using DataLayer.Repositories;
 using Domain;
 using Domain.Entity;
 using FluentValidation;
-using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
@@ -46,8 +46,17 @@ builder.Services.AddDbContext<TodoDbContext>(options =>
     options.UseSqlServer(connectionString);
 });
 
+//builder.Services.AddIdentityApiEndpoints<AppUser>(options =>
+//{
+//    //options.User.RequireUniqueEmail = false;
+//});
+
+
 builder.Services.AddIdentityApiEndpoints<AppUser>()
-                .AddEntityFrameworkStores<TodoDbContext>();
+                .AddEntityFrameworkStores<TodoDbContext>()
+                .AddDefaultTokenProviders()
+                .AddSignInManager();
+                
 
 // Services & Repositories
 builder.Services.AddScoped<ITodoRepository, TodoRepository>();

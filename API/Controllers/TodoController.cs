@@ -1,15 +1,27 @@
-﻿using BusinessLayer.DTOs.Create;
+﻿using API.ViewModel;
+using BusinessLayer.DTOs.Create;
 using BusinessLayer.DTOs.Update;
 using BusinessLayer.Services;
 using Domain.Entity;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.Net;
 
 
 namespace API.Controllers;
 [Route("api/[controller]")]
 [ApiController]
-public class TodoController(ITodoService todoService) : ControllerBase
+public class TodoController : ControllerBase
 {
+    private readonly ITodoService todoService;
+    private readonly UserManager<AppUser> userManager;
+
+    public TodoController(ITodoService _todoService, UserManager<AppUser> _userManager)
+    {
+        todoService = _todoService;
+        userManager = _userManager;
+    }
+
     [HttpGet]
     public Task<IEnumerable<Todo>> GetAll() => todoService.GetAllTodosAsync();
 
@@ -72,4 +84,24 @@ public class TodoController(ITodoService todoService) : ControllerBase
         throw new Exception("Custom Exception");
 
     }
+
+    [HttpPost("/signin/")]
+    public async Task<HttpStatusCode> SignIn(UserViewModel userViewModel)
+    {
+        if (ModelState.IsValid)
+        {
+            AppUser appUser = new AppUser
+            {
+                UserName = userViewModel.Email,
+                Email = userViewModel.Email
+                
+            };
+            IdentityResult result = await userManager.CreateAsync(appUser, userViewModel.Password);
+            if (result.Succeeded)
+                return HttpStatusCode.Created;
+        }
+        return HttpStatusCode.BadRequest;
+    }
+
+
 }

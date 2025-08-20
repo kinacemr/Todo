@@ -17,10 +17,25 @@ namespace DataLayer.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.19")
+                .HasAnnotation("ProductVersion", "8.0.18")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+            modelBuilder.Entity("AppUserTodo", b =>
+                {
+                    b.Property<string>("appUsersId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("todosId")
+                        .HasColumnType("int");
+
+                    b.HasKey("appUsersId", "todosId");
+
+                    b.HasIndex("todosId");
+
+                    b.ToTable("AppUserTodo");
+                });
 
             modelBuilder.Entity("Domain.Entity.AppUser", b =>
                 {
@@ -40,9 +55,6 @@ namespace DataLayer.Migrations
 
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("bit");
-
-                    b.Property<string>("Initials")
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("bit");
@@ -253,6 +265,21 @@ namespace DataLayer.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
+                });
+
+            modelBuilder.Entity("AppUserTodo", b =>
+                {
+                    b.HasOne("Domain.Entity.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("appUsersId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entity.Todo", null)
+                        .WithMany()
+                        .HasForeignKey("todosId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

@@ -22,4 +22,6 @@ public class Todo
     [Required]
     public DateTime Created_date { get; set; } = DateTime.Now;
 
+    public List<AppUser> appUsers { get; } = [];
+
 }

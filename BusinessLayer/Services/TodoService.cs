@@ -4,7 +4,6 @@ using Domain;
 using Domain.Entity;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
-using System.ComponentModel.DataAnnotations;
 using ValidationException = FluentValidation.ValidationException;
 
 namespace BusinessLayer.Services;
