@@ -10,7 +10,6 @@ using Domain.Entity;
 using FluentValidation;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.EntityFrameworkCore;
-using System;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
 

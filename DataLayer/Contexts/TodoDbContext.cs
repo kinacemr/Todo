@@ -10,8 +10,4 @@ public class TodoDbContext(DbContextOptions<TodoDbContext> options) : IdentityDb
         base.OnModelCreating(builder);
     }
 
-    public DbSet<Todo> Todos { get; set; } = default!;
-
- 
-
 }
