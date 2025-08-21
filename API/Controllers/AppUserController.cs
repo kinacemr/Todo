@@ -22,7 +22,7 @@ public class AppUserController : ControllerBase
         todoAppUserService = _todoAppUserService;
     }
 
-    [HttpPost()]
+    [HttpPost("/[controller]/[Action]")]
     public async Task<HttpStatusCode> SignIn(UserViewModel userViewModel)
     {
         if (ModelState.IsValid)
@@ -40,7 +40,7 @@ public class AppUserController : ControllerBase
         return HttpStatusCode.BadRequest;
     }
 
-    [HttpGet()]
+    [HttpGet("/[controller]/[Action]")]
     public async Task<IEnumerable<Todo>> GetTodosForUsers(string appUserId)
     {
         var todos = await todoAppUserService.GetTodosForUser(appUserId);
@@ -48,7 +48,7 @@ public class AppUserController : ControllerBase
         return todos;
     }
 
-    [HttpGet()]
+    [HttpGet("/[controller]/[Action]")]
     public async Task<IEnumerable<AppUser>> GetUsersForTodos(int todosId)
     {
         var users = await todoAppUserService.GetUsersForTodos(todosId);
@@ -57,9 +57,26 @@ public class AppUserController : ControllerBase
     }
 
     [HttpPost, ActionName("Assign")]
-    public async Task<HttpStatusCode> AssignTodoToUserAsync(string appUsersId, int todosId)
+    public async Task<HttpStatusCode> AssignTodoToUserAsync(string appUserId, int todosId)
     {
+        if(await todoAppUserService.AssignTodoToUserAsync(appUserId,todosId))
+        {
+            return HttpStatusCode.Accepted;
+        }
 
+        return HttpStatusCode.BadRequest;
+        
+    }
+
+    [HttpPost, ActionName("Unassign")]
+    public async Task<HttpStatusCode> UnassignTodoToUserAsync(string appUserId, int todosId)
+    {
+        if (await todoAppUserService.UnassignTodoToUserAsync(appUserId, todosId))
+        {
+            return HttpStatusCode.Accepted;
+        }
+
+        return HttpStatusCode.BadRequest;
 
     }
 }

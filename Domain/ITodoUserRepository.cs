@@ -9,5 +9,5 @@ public interface ITodoUserRepository : IGenericRepository<AppUser>
 
     Task<bool> AssignTodoToUserAsync(string appUsersId, int todosId);
 
-    Task UnAssignTodoToUserAsync(string appUsersId, int todosId);
+    Task<bool> UnAssignTodoToUserAsync(string appUsersId, int todosId);
 }

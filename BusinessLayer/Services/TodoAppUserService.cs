@@ -7,15 +7,24 @@ namespace BusinessLayer.Services;
 public class TodoAppUserService(ITodoUserRepository todoRepository, UserManager<AppUser> userManager): ITodoAppUserService
 
 {
-    public async Task AssignTodoToUserAsync(string appUserId, int todosId)
+    public async Task<bool> AssignTodoToUserAsync(string appUserId, int todosId)
     {
-        await todoRepository.AssignTodoToUserAsync(appUserId, todosId);
+        if(await todoRepository.AssignTodoToUserAsync(appUserId, todosId))
+        {
+            return true;
+        }
 
+        return false;
     }
 
-    public async Task UnassignTodoToUserAsync(string appUserId, int todosId)
+    public async Task<bool> UnassignTodoToUserAsync(string appUserId, int todosId)
     {
-        await todoRepository.UnAssignTodoToUserAsync(appUserId, todosId);
+        if(await todoRepository.UnAssignTodoToUserAsync(appUserId, todosId))
+        {
+            return true;
+        }
+
+        return false;
     }
 
     public async Task<IEnumerable<Todo>> GetTodosForUser(string appUserId)

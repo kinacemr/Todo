@@ -27,14 +27,14 @@ public class TodoController : ControllerBase
     [HttpGet]
     public Task<IEnumerable<Todo>> GetAll() => todoService.GetAllTodosAsync();
 
-    [HttpGet("{id:int}")]
+    [HttpGet("/[controller]/[Action]{id:int}")]
     public async Task<Todo?> GetTodoByIdAsync(int id)
     {
         var todo = await todoService.GetTodoByIdAsync(id);
         return todo;
     }
 
-    [HttpGet("{isCompleted:bool}")]
+    [HttpGet("/[controller]/[Action]{isCompleted:bool}")]
     public async Task<IEnumerable<Todo>> GetTodosByCompletionStatusAsync(bool isCompleted)
     {
         var todos = await todoService.GetTodosByCompletionStatusAsync(isCompleted);
@@ -58,7 +58,7 @@ public class TodoController : ControllerBase
         return todos;
     }
 
-    [HttpPut("{id:int}")]
+    [HttpPut("/[controller]/[Action]{id:int}")]
     public async Task<Todo> UpdateTodoAsync(DTOUpdateRequest todo, int id)
     {
 
@@ -66,14 +66,14 @@ public class TodoController : ControllerBase
         return done;
     }
 
-    [HttpDelete("{id:int}")]
+    [HttpDelete("/[controller]/[Action]{id:int}")]
     public async Task<Todo> DeleteTodoAsync(int id)
     {
         var todo = await todoService.DeleteTodoAsync(id);
         return todo;
     }
 
-    [HttpPost]
+    [HttpPost("/[controller]/[Action]")]
     public async Task<Todo> CreateTodoAsync(DTOCreateRequest todo)
     {
         var newTodo = await todoService.CreateTodoAsync(todo);

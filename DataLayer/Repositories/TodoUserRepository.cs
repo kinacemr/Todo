@@ -44,7 +44,7 @@ public class TodoUserRepository(TodoDbContext context, UserManager<AppUser> user
         return false;
     }
 
-    public async Task UnAssignTodoToUserAsync(string appUserId, int todosId)
+    public async Task<bool> UnAssignTodoToUserAsync(string appUserId, int todosId)
     {
         var user = await userManager.Users
             .Include(u => u.todos) 
@@ -60,7 +60,11 @@ public class TodoUserRepository(TodoDbContext context, UserManager<AppUser> user
         if (user.todos.Contains(todo))
         {
             user.todos.Remove(todo);
-            await context.SaveChangesAsync();
+            int result = await context.SaveChangesAsync();
+
+            return result > 0;
         }
+
+        return false;
     }
 }
