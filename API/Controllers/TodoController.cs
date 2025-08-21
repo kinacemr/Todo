@@ -15,11 +15,13 @@ public class TodoController : ControllerBase
 {
     private readonly ITodoService todoService;
     private readonly UserManager<AppUser> userManager;
+    private readonly ITodoAppUserService todoAppUserService;
 
-    public TodoController(ITodoService _todoService, UserManager<AppUser> _userManager)
+    public TodoController(ITodoService _todoService, UserManager<AppUser> _userManager, ITodoAppUserService _todoAppUserService)
     {
         todoService = _todoService;
         userManager = _userManager;
+        todoAppUserService = _todoAppUserService;
     }
 
     [HttpGet]
@@ -84,24 +86,4 @@ public class TodoController : ControllerBase
         throw new Exception("Custom Exception");
 
     }
-
-    [HttpPost("/signin/")]
-    public async Task<HttpStatusCode> SignIn(UserViewModel userViewModel)
-    {
-        if (ModelState.IsValid)
-        {
-            AppUser appUser = new AppUser
-            {
-                UserName = userViewModel.Email,
-                Email = userViewModel.Email
-                
-            };
-            IdentityResult result = await userManager.CreateAsync(appUser, userViewModel.Password);
-            if (result.Succeeded)
-                return HttpStatusCode.Created;
-        }
-        return HttpStatusCode.BadRequest;
-    }
-
-
 }

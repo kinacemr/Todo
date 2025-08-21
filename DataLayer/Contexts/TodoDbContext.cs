@@ -14,7 +14,7 @@ public class TodoDbContext(DbContextOptions<TodoDbContext> options) : IdentityDb
 
         builder.Entity<AppUser>()
            .HasMany(a=>a.todos)
-           .WithMany(t=>t.appUsers);
+           .WithOne(t=>t.appUser);
     }
 
 }

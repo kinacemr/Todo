@@ -3,11 +3,11 @@
 namespace BusinessLayer.Services;
 public interface ITodoAppUserService
 {
-    Task AssignTodoToUserAsync(string appUsersId, int todosId);
+    Task AssignTodoToUserAsync(string appUserId, int todosId);
 
-    Task UnassignTodoToUserAsync(string appUsersId, int todosId);
+    Task UnassignTodoToUserAsync(string appUserId, int todosId);
 
-    Task<IEnumerable<Todo>> GetTodosForUser(string appUsersId);
+    Task<IEnumerable<Todo>> GetTodosForUser(string appUserId);
 
     Task<IEnumerable<AppUser>> GetUsersForTodos(int todosId);
 }

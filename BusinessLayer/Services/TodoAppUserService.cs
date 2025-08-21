@@ -7,32 +7,30 @@ namespace BusinessLayer.Services;
 public class TodoAppUserService(ITodoUserRepository todoRepository, UserManager<AppUser> userManager): ITodoAppUserService
 
 {
-    public async Task AssignTodoToUserAsync(string appUsersId, int todosId)
+    public async Task AssignTodoToUserAsync(string appUserId, int todosId)
     {
-        await todoRepository.AssignTodoToUserAsync(appUsersId, todosId);
+        await todoRepository.AssignTodoToUserAsync(appUserId, todosId);
 
     }
 
-    public async Task UnassignTodoToUserAsync(string appUsersId, int todosId)
+    public async Task UnassignTodoToUserAsync(string appUserId, int todosId)
     {
-        await todoRepository.UnAssignTodoToUserAsync(appUsersId, todosId);
+        await todoRepository.UnAssignTodoToUserAsync(appUserId, todosId);
     }
 
     public async Task<IEnumerable<Todo>> GetTodosForUser(string appUserId)
     {
-        var todos = await todoRepository.GetAllTodosAsync()
-            .Where(t => t.appUsers.Any(a => a.Id == appUserId))
-            .ToListAsync();
+        var todos = await todoRepository.GetAllTodosForUserAsync(appUserId).ToListAsync();
             
         return todos; 
     }
 
     public async Task<IEnumerable<AppUser>> GetUsersForTodos(int todosId)
     {
-        var appUser = await todoRepository.GetAllAppUsersAsync()
-            .Where(a => a.todos.Any(t => t.Id == todosId))
-            .ToListAsync();
+        var appUser = await todoRepository.GetAllAppUsersForTodoAsync(todosId).ToListAsync();
+           
             
         return appUser;
     }
+
 }

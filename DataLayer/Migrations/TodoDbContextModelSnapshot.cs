@@ -22,21 +22,6 @@ namespace DataLayer.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("AppUserTodo", b =>
-                {
-                    b.Property<string>("appUsersId")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<int>("todosId")
-                        .HasColumnType("int");
-
-                    b.HasKey("appUsersId", "todosId");
-
-                    b.HasIndex("todosId");
-
-                    b.ToTable("AppUserTodo");
-                });
-
             modelBuilder.Entity("Domain.Entity.AppUser", b =>
                 {
                     b.Property<string>("Id")
@@ -129,7 +114,12 @@ namespace DataLayer.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
 
+                    b.Property<string>("appUserId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("appUserId");
 
                     b.ToTable("Todos");
                 });
@@ -267,19 +257,13 @@ namespace DataLayer.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("AppUserTodo", b =>
+            modelBuilder.Entity("Domain.Entity.Todo", b =>
                 {
-                    b.HasOne("Domain.Entity.AppUser", null)
-                        .WithMany()
-                        .HasForeignKey("appUsersId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.HasOne("Domain.Entity.AppUser", "appUser")
+                        .WithMany("todos")
+                        .HasForeignKey("appUserId");
 
-                    b.HasOne("Domain.Entity.Todo", null)
-                        .WithMany()
-                        .HasForeignKey("todosId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.Navigation("appUser");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -331,6 +315,11 @@ namespace DataLayer.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.Entity.AppUser", b =>
+                {
+                    b.Navigation("todos");
                 });
 #pragma warning restore 612, 618
         }

@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
 
 namespace Domain.Entity;
 public class Todo
@@ -22,6 +23,7 @@ public class Todo
     [Required]
     public DateTime Created_date { get; set; } = DateTime.Now;
 
-    public List<AppUser> appUsers { get; } = [];
+    [JsonIgnore]
+    public AppUser appUser { get; } 
 
 }

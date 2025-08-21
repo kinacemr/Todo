@@ -60,7 +60,9 @@ builder.Services.AddIdentityApiEndpoints<AppUser>()
 
 // Services & Repositories
 builder.Services.AddScoped<ITodoRepository, TodoRepository>();
+builder.Services.AddScoped<ITodoUserRepository, TodoUserRepository>();
 builder.Services.AddScoped<ITodoService, TodoService>();
+builder.Services.AddScoped<ITodoAppUserService, TodoAppUserService>();
 
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
