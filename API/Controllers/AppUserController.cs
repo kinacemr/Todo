@@ -61,6 +61,5 @@ public class AppUserController : ControllerBase
     {
 
 
-        throw new Exception();
     }
 }
