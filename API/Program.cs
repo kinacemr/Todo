@@ -13,7 +13,6 @@ using Microsoft.EntityFrameworkCore;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
 
-
 var builder = WebApplication.CreateBuilder(args);
 
 // Logging
@@ -86,7 +85,6 @@ app.MapIdentityApi<AppUser>();
 
 
 app.UseExceptionHandler();
-
 app.UseHttpsRedirection();
 app.UseMiddleware<IpMiddleware>();
 app.UseAuthorization();
