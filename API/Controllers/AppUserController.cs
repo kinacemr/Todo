@@ -1,6 +1,7 @@
 ﻿using API.ViewModel;
 using BusinessLayer.Services;
 using Domain.Entity;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -68,7 +69,7 @@ public class AppUserController : ControllerBase
         
     }
 
-    [HttpPost, ActionName("Unassign")]
+    [HttpPost, ActionName("Unassign"), Authorize]
     public async Task<HttpStatusCode> UnassignTodoToUserAsync(string appUserId, int todosId)
     {
         if (await todoAppUserService.UnassignTodoToUserAsync(appUserId, todosId))

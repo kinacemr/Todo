@@ -15,10 +15,10 @@ using System.Text.Unicode;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Logging
+// ----------------- Logging -----------------
 builder.Services.AddLogging();
 
-// Add services to the container.
+// ----------------- Controllers -----------------
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
@@ -30,71 +30,66 @@ builder.Services.AddControllers()
             });
     });
 
-// Swagger
+// ----------------- Swagger -----------------
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// FluentValidation registration
+// ----------------- FluentValidation -----------------
 builder.Services.AddScoped<IValidator<DTOUpdateRequest>, TodoUpdateValidator>();
 builder.Services.AddScoped<IValidator<DTOCreateRequest>, TodoCreateValidator>();
 
-// Database
+// ----------------- Database -----------------
 builder.Services.AddDbContext<TodoDbContext>(options =>
 {
     string connectionString = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=TodoDb;Integrated Security=True";
     options.UseSqlServer(connectionString);
 });
 
-//builder.Services.AddIdentityApiEndpoints<AppUser>(options =>
-//{
-//    //options.User.RequireUniqueEmail = false;
-//});
-
-
+// ----------------- Identity -----------------
 builder.Services.AddIdentityApiEndpoints<AppUser>()
-                .AddEntityFrameworkStores<TodoDbContext>()
-                .AddDefaultTokenProviders()
-                .AddSignInManager();
-                
+    .AddEntityFrameworkStores<TodoDbContext>()
+    .AddDefaultTokenProviders()
+    .AddSignInManager();
 
-// Services & Repositories
+// ----------------- Authentication & Authorization -----------------
+builder.Services.AddAuthentication(); // cookie-based by default
+builder.Services.AddAuthorization(options =>
+{
+    // Require authentication for all endpoints by default
+    //options.FallbackPolicy = options.DefaultPolicy;
+});
+
+// ----------------- Services & Repositories -----------------
 builder.Services.AddScoped<ITodoRepository, TodoRepository>();
 builder.Services.AddScoped<ITodoUserRepository, TodoUserRepository>();
 builder.Services.AddScoped<ITodoService, TodoService>();
 builder.Services.AddScoped<ITodoAppUserService, TodoAppUserService>();
 
+// ----------------- Exception Handling -----------------
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
+
 var app = builder.Build();
 
-// Middleware
-//app.UseExceptionHandler(options =>
-//{
-//    options.Run(async context =>
-//    {
-//        var feature = context.Features.Get<IExceptionHandlerFeature>();
-//        if (feature?.Error != null)
-//        {
-//            var handler = context.RequestServices.GetRequiredService<GlobalExceptionHandler>();
-//            await handler.TryHandleAsync(context, feature.Error, CancellationToken.None);
-//        }
-//    });
-//});
-
-app.MapIdentityApi<AppUser>();
-
-
+// ----------------- Middleware -----------------
 app.UseExceptionHandler();
 app.UseHttpsRedirection();
 app.UseMiddleware<IpMiddleware>();
+
+app.UseAuthentication();
 app.UseAuthorization();
 
-// Swagger only in Development
+// ----------------- Swagger only in Development -----------------
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
+// ----------------- Identity Endpoints -----------------
+app.MapIdentityApi<AppUser>();
+
+// ----------------- Controllers -----------------
 app.MapControllers();
+
 app.Run();
