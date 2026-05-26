@@ -41,8 +41,8 @@ builder.Services.AddScoped<IValidator<DTOCreateRequest>, TodoCreateValidator>();
 // ----------------- Database -----------------
 builder.Services.AddDbContext<TodoDbContext>(options =>
 {
-    string connectionString = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=TodoDb;Integrated Security=True";
-    options.UseSqlServer(connectionString);
+    //string connectionString = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=TodoDb;Integrated Security=True";
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
 });
 
 // ----------------- Identity -----------------
